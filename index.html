@@ -1,11 +1,110 @@
-<DOCTYPE HTML>
-<html>
-  <head>
-    
-  </head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weekly Trades Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div>
+        <h1>Weekly Trades Tracker</h1>
+        <p class="subtitle">Local SQLite Ledger · UTC-5 (Localtime)</p>
+      </div>
+      <span id="connection-status" class="status-badge">Ready</span>
+    </header>
 
-  <body> 
-  </body>
+    <!-- Summary Strip -->
+    <section class="summary-grid" aria-label="Portfolio Summary">
+      <div class="card metric-card">
+        <span class="metric-label">Total CAD</span>
+        <span id="total-cad" class="metric-value num">$0.00</span>
+      </div>
+      <div class="card metric-card">
+        <span class="metric-label">Total USDT</span>
+        <span id="total-usdt" class="metric-value num">0.00</span>
+      </div>
+      <div class="card metric-card">
+        <span class="metric-label">Cumulative P&amp;L</span>
+        <span id="total-pnl" class="metric-value num">0.00</span>
+      </div>
+      <div class="card metric-card">
+        <span class="metric-label">Entries</span>
+        <span id="entry-count" class="metric-value num">0</span>
+      </div>
+    </section>
 
-  
+    <!-- Entry Form -->
+    <section class="card form-card" aria-label="Log Trade Entry">
+      <form id="trade-form" class="trade-form">
+        <div class="field">
+          <label for="entry-date">Entry Date <span class="optional">(optional)</span></label>
+          <input type="date" id="entry-date" name="entryDate" />
+        </div>
+
+        <div class="field">
+          <label for="usdt-amount">USDT Amount</label>
+          <input
+            type="number"
+            id="usdt-amount"
+            name="usdtAmount"
+            step="0.01"
+            placeholder="0.00"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="cad-amount">CAD Sent</label>
+          <input
+            type="number"
+            id="cad-amount"
+            name="cad"
+            step="0.01"
+            placeholder="0.00"
+            required
+          />
+        </div>
+
+        <button type="submit" id="submit-btn" class="btn-primary">
+          Log Entry
+        </button>
+      </form>
+      <p id="form-feedback" class="feedback" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- Ledger Table -->
+    <section class="card table-card" aria-label="Trade Ledger">
+      <div class="table-header">
+        <h2>Ledger History</h2>
+        <button type="button" id="refresh-btn" class="btn-ghost">Refresh</button>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Date (PK)</th>
+              <th>Recorded At</th>
+              <th class="align-right">USDT Amount</th>
+              <th class="align-right">CAD</th>
+              <th class="align-right">P&amp;L</th>
+            </tr>
+          </thead>
+          <tbody id="ledger-body">
+            <!-- JS injects <tr> rows here -->
+            <tr class="empty-row">
+              <td colspan="5">No entries loaded yet.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Wire your fetch() script here -->
+  <script src="app.js" defer></script>
+</body>
 </html>
